@@ -1,9 +1,10 @@
 """
 SAAVI Bootstrap
-Release 0.2
+Release 0.3
 """
 
 from app.config.config_manager import ConfigManager
+from app.core.health import HealthCheck
 from app.core.logger import initialize_logger
 from app.storage.database_manager import DatabaseManager
 
@@ -22,12 +23,14 @@ class Bootstrap:
 
         self.logger = initialize_logger()
 
-        db = DatabaseManager()
+        database = DatabaseManager()
 
-        self.database = db.initialize()
+        self.database = database.initialize()
+
+        health = HealthCheck().run()
 
         self.logger.info("Configuration loaded.")
-
         self.logger.info(f"Database : {self.database}")
+        self.logger.info(f"Health Status : {health}")
 
         self.logger.info("Bootstrap completed.")

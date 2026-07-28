@@ -1,17 +1,18 @@
 """
-SAAVI OS V1
-Release 0.2
+SAAVI OS
+Release 0.3
 """
 
 from datetime import datetime
 
 from app.core.bootstrap import Bootstrap
+from app.core.version import BANNER, APP_VERSION
 
 
 def banner():
 
     print("=" * 50)
-    print("SAAVI OS V1")
+    print(BANNER)
     print("=" * 50)
 
 
@@ -21,7 +22,7 @@ def main():
 
     print()
 
-    print("Starting SAAVI...")
+    print(f"Starting SAAVI {APP_VERSION}...")
 
     bootstrap = Bootstrap()
 

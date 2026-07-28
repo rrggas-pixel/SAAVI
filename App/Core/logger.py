@@ -1,30 +1,46 @@
 """
 SAAVI Logger
-Release 0.2
+Release 0.3
 """
 
 import logging
-from pathlib import Path
+from logging.handlers import RotatingFileHandler
+
+from app.config.settings import LOG_DIR, LOG_FILE, DEFAULT_LOG_LEVEL
 
 
 def initialize_logger():
 
-    project_root = Path(__file__).resolve().parents[2]
+    LOG_DIR.mkdir(exist_ok=True)
 
-    log_dir = project_root / "logs"
-    log_dir.mkdir(exist_ok=True)
+    logger = logging.getLogger("SAAVI")
 
-    logfile = log_dir / "saavi.log"
+    if logger.handlers:
+        return logger
 
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s | %(levelname)s | %(message)s",
-        handlers=[
-            logging.FileHandler(logfile, encoding="utf-8"),
-            logging.StreamHandler()
-        ]
+    level = getattr(logging, DEFAULT_LOG_LEVEL.upper(), logging.INFO)
+
+    logger.setLevel(level)
+
+    formatter = logging.Formatter(
+        "%(asctime)s | %(levelname)s | %(message)s"
     )
 
-    logging.info("Logger initialized.")
+    file_handler = RotatingFileHandler(
+        LOG_FILE,
+        maxBytes=1_000_000,
+        backupCount=5,
+        encoding="utf-8"
+    )
 
-    return logging.getLogger("SAAVI")
+    console_handler = logging.StreamHandler()
+
+    file_handler.setFormatter(formatter)
+    console_handler.setFormatter(formatter)
+
+    logger.addHandler(file_handler)
+    logger.addHandler(console_handler)
+
+    logger.info("Logger initialized.")
+
+    return logger
