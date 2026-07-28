@@ -1,16 +1,15 @@
 """
 SAAVI OS
-Release 0.3
+Release 0.5
 """
 
 from datetime import datetime
 
-from app.core.bootstrap import Bootstrap
+from app.core.application import Application
 from app.core.version import BANNER, APP_VERSION
 
 
 def banner():
-
     print("=" * 50)
     print(BANNER)
     print("=" * 50)
@@ -21,20 +20,23 @@ def main():
     banner()
 
     print()
-
     print(f"Starting SAAVI {APP_VERSION}...")
 
-    bootstrap = Bootstrap()
+    app = Application()
 
-    bootstrap.start()
+    try:
+        app.start()
 
-    print()
+        print()
+        print("Launch Time :", datetime.now())
+        print()
+        print("SAAVI is ready.")
 
-    print("Launch Time :", datetime.now())
+    except KeyboardInterrupt:
+        print("\nShutting down SAAVI...")
 
-    print()
-
-    print("SAAVI is ready.")
+    finally:
+        app.shutdown()
 
 
 if __name__ == "__main__":
