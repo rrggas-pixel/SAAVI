@@ -1,12 +1,15 @@
 """
 SAAVI Bootstrap
-Release 0.3
+Release 0.4
 """
 
 from app.config.config_manager import ConfigManager
 from app.core.health import HealthCheck
 from app.core.logger import initialize_logger
 from app.storage.database_manager import DatabaseManager
+
+from app.scheduler.scheduler_manager import SchedulerManager
+from app.scheduler.job_registry import JobRegistry
 
 
 class Bootstrap:
@@ -16,6 +19,7 @@ class Bootstrap:
         self.config = ConfigManager()
         self.logger = None
         self.database = None
+        self.scheduler = None
 
     def start(self):
 
@@ -24,8 +28,14 @@ class Bootstrap:
         self.logger = initialize_logger()
 
         database = DatabaseManager()
-
         self.database = database.initialize()
+
+        self.scheduler = SchedulerManager()
+        self.scheduler.start()
+
+        JobRegistry().register_all(self.scheduler.scheduler)
+
+        self.logger.info("Scheduler started.")
 
         health = HealthCheck().run()
 
