@@ -1,39 +1,40 @@
 """
-==================================================
 SAAVI OS V1
-Main Entry Point
-==================================================
+Release 0.2
 """
 
 from datetime import datetime
 
+from app.core.bootstrap import Bootstrap
 
-def print_banner():
+
+def banner():
 
     print("=" * 50)
-    print("            SAAVI OS V1")
+    print("SAAVI OS V1")
     print("=" * 50)
 
 
-def startup():
+def main():
 
-    print_banner()
+    banner()
 
-    print("\nStarting SAAVI...\n")
+    print()
 
-    print("✓ Loading configuration")
+    print("Starting SAAVI...")
 
-    print("✓ Initializing logger")
+    bootstrap = Bootstrap()
 
-    print("✓ Preparing runtime")
+    bootstrap.start()
 
-    print("✓ Startup complete")
+    print()
 
-    print("\nLaunch Time :", datetime.now())
+    print("Launch Time :", datetime.now())
 
-    print("\nSAAVI is ready.\n")
+    print()
+
+    print("SAAVI is ready.")
 
 
 if __name__ == "__main__":
-
-    startup()
+    main()
